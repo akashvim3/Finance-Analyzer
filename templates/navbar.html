@@ -1,0 +1,85 @@
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-[#0a0e1a]/60 backdrop-blur-xl border-b border-sky-300/10 shadow-[0_0_30px_rgba(125,211,252,0.05)] h-16 flex justify-between items-center px-8 font-inter tracking-tight">
+    <!-- Logo -->
+    <div class="flex items-center space-x-2">
+        <span class="material-symbols-outlined text-primary text-3xl">trending_up</span>
+        <a href="/" class="text-2xl font-bold text-primary">Finance Analyzer</a>
+    </div>
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden md:flex items-center space-x-8">
+        <a href="/" class="text-on-surface hover:text-primary transition-colors">Home</a>
+        {% if user.is_authenticated %}
+            <a href="/dashboard/" class="text-on-surface hover:text-primary transition-colors">Dashboard</a>
+            <a href="/portfolio/" class="text-on-surface hover:text-primary transition-colors">Portfolio</a>
+            <a href="/analytics/" class="text-on-surface hover:text-primary transition-colors">Analytics</a>
+            <a href="/news/" class="text-on-surface hover:text-primary transition-colors">News</a>
+        {% endif %}
+    </nav>
+
+    <!-- User Menu -->
+    <div class="flex items-center space-x-4">
+        {% if user.is_authenticated %}
+            <button id="theme-toggle" onclick="toggleTheme()" class="p-2 hover:bg-surface-container rounded-lg transition-colors">
+                <span class="material-symbols-outlined">light_mode</span>
+            </button>
+
+            <div class="relative group">
+                <button class="flex items-center space-x-2 px-4 py-2 hover:bg-surface-container rounded-lg transition-colors">
+                    <span class="material-symbols-outlined">account_circle</span>
+                    <span class="hidden sm:inline">{{ user.get_full_name|default:user.username }}</span>
+                </button>
+                <div class="absolute right-0 mt-2 w-48 bg-surface-container rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
+                    <a href="/profile/" class="block px-4 py-2 hover:bg-surface-container-high rounded-t-lg">Profile</a>
+                    <a href="/notifications/" class="block px-4 py-2 hover:bg-surface-container-high">Notifications</a>
+                    <a href="/logout/" class="block px-4 py-2 hover:bg-surface-container-high rounded-b-lg">Logout</a>
+                </div>
+            </div>
+        {% else %}
+            <a href="/login/" class="btn-outline">Login</a>
+            <a href="/register/" class="btn-primary">Sign Up</a>
+        {% endif %}
+    </div>
+
+    <!-- Mobile Menu Button -->
+    <button id="mobile-menu-btn" class="md:hidden p-2 hover:bg-surface-container rounded-lg">
+        <span class="material-symbols-outlined">menu</span>
+    </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="hidden fixed top-16 left-0 w-full bg-surface-container z-40 md:hidden">
+    <div class="flex flex-col space-y-4 p-4">
+        <a href="/" class="text-on-surface hover:text-primary transition-colors py-2">Home</a>
+        {% if user.is_authenticated %}
+            <a href="/dashboard/" class="text-on-surface hover:text-primary transition-colors py-2">Dashboard</a>
+            <a href="/portfolio/" class="text-on-surface hover:text-primary transition-colors py-2">Portfolio</a>
+            <a href="/analytics/" class="text-on-surface hover:text-primary transition-colors py-2">Analytics</a>
+            <a href="/news/" class="text-on-surface hover:text-primary transition-colors py-2">News</a>
+            <hr class="border-surface-variant my-2">
+            <a href="/profile/" class="text-on-surface hover:text-primary transition-colors py-2">Profile</a>
+            <a href="/logout/" class="text-on-surface hover:text-primary transition-colors py-2">Logout</a>
+        {% else %}
+            <a href="/login/" class="btn-outline w-full text-center py-2">Login</a>
+            <a href="/register/" class="btn-primary w-full text-center py-2">Sign Up</a>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+    document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+        document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    function toggleTheme() {
+        const html = document.documentElement;
+        if (html.classList.contains('dark')) {
+            html.classList.remove('dark');
+            localStorage.setItem('theme', 'light');
+        } else {
+            html.classList.add('dark');
+            localStorage.setItem('theme', 'dark');
+        }
+    }
+</script>
+

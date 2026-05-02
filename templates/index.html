@@ -1,0 +1,196 @@
+{% extends 'base.html' %}
+
+{% block title %}Landing Page - Finance Analyzer{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="min-h-screen pt-16 px-4 md:px-8 flex items-center justify-center bg-gradient-to-b from-background via-background to-primary/5">
+    <div class="max-w-7xl mx-auto w-full">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <!-- Left Side -->
+            <div>
+                <h1 class="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+                    Your <span class="text-primary">Smart Portfolio</span> Companion
+                </h1>
+                <p class="text-lg text-on-surface-variant mb-8 leading-relaxed">
+                    Advanced analytics, AI insights, and real-time monitoring for your investments. Make smarter decisions with Glacier Finance.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 mb-8">
+                    {% if user.is_authenticated %}
+                        <a href="/dashboard/" class="btn-primary text-center">Go to Dashboard</a>
+                    {% else %}
+                        <a href="/register/" class="btn-primary text-center">Get Started Free</a>
+                        <a href="/login/" class="btn-outline text-center">Sign In</a>
+                    {% endif %}
+                </div>
+                <p class="text-sm text-on-surface-variant">✓ No credit card required • ✓ 14-day free trial • ✓ Cancel anytime</p>
+            </div>
+
+            <!-- Right Side - Chart Visualization -->
+            <div class="glass-card-elevated p-8 rounded-2xl">
+                <canvas id="heroChart"></canvas>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-20 px-4 md:px-8 bg-surface">
+    <div class="max-w-7xl mx-auto">
+        <h2 class="text-4xl font-bold text-center mb-4">Powerful Features</h2>
+        <p class="text-center text-on-surface-variant mb-16">Everything you need to manage your portfolio effectively</p>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Feature 1 -->
+            <div class="glass-card p-8 rounded-xl hover:glass-card-elevated transition-all cursor-pointer">
+                <div class="text-4xl mb-4 text-primary">📊</div>
+                <h3 class="text-xl font-bold mb-3">Advanced Analytics</h3>
+                <p class="text-on-surface-variant">Real-time portfolio metrics, CAGR, Sharpe ratio, and volatility analysis.</p>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="glass-card p-8 rounded-xl hover:glass-card-elevated transition-all cursor-pointer">
+                <div class="text-4xl mb-4 text-primary">🤖</div>
+                <h3 class="text-xl font-bold mb-3">AI Insights</h3>
+                <p class="text-on-surface-variant">Get personalized recommendations and market insights powered by AI.</p>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="glass-card p-8 rounded-xl hover:glass-card-elevated transition-all cursor-pointer">
+                <div class="text-4xl mb-4 text-primary">🔔</div>
+                <h3 class="text-xl font-bold mb-3">Smart Alerts</h3>
+                <p class="text-on-surface-variant">Never miss important market movements with intelligent price alerts.</p>
+            </div>
+
+            <!-- Feature 4 -->
+            <div class="glass-card p-8 rounded-xl hover:glass-card-elevated transition-all cursor-pointer">
+                <div class="text-4xl mb-4 text-primary">📰</div>
+                <h3 class="text-xl font-bold mb-3">Market News</h3>
+                <p class="text-on-surface-variant">Curated news feed tailored to your portfolio holdings.</p>
+            </div>
+
+            <!-- Feature 5 -->
+            <div class="glass-card p-8 rounded-xl hover:glass-card-elevated transition-all cursor-pointer">
+                <div class="text-4xl mb-4 text-primary">📱</div>
+                <h3 class="text-xl font-bold mb-3">Multi-Asset</h3>
+                <p class="text-on-surface-variant">Manage stocks, crypto, mutual funds, and more in one place.</p>
+            </div>
+
+            <!-- Feature 6 -->
+            <div class="glass-card p-8 rounded-xl hover:glass-card-elevated transition-all cursor-pointer">
+                <div class="text-4xl mb-4 text-primary">🔐</div>
+                <h3 class="text-xl font-bold mb-3">Bank-Level Security</h3>
+                <p class="text-on-surface-variant">Your data is encrypted and protected with enterprise security.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Pricing Section -->
+<section class="py-20 px-4 md:px-8">
+    <div class="max-w-7xl mx-auto">
+        <h2 class="text-4xl font-bold text-center mb-4">Simple, Transparent Pricing</h2>
+        <p class="text-center text-on-surface-variant mb-16">Choose the plan that works best for you</p>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Basic Plan -->
+            <div class="glass-card p-8 rounded-xl border-2 border-surface-variant">
+                <h3 class="text-2xl font-bold mb-2">Starter</h3>
+                <p class="text-on-surface-variant mb-6">Perfect for beginners</p>
+                <div class="mb-6">
+                    <span class="text-4xl font-bold text-primary">$0</span>
+                    <span class="text-on-surface-variant">/month</span>
+                </div>
+                <button class="w-full btn-outline mb-8">Get Started</button>
+                <ul class="space-y-3 text-sm">
+                    <li class="flex items-center"><span class="material-symbols-outlined text-primary mr-2">check</span>5 Portfolios</li>
+                    <li class="flex items-center"><span class="material-symbols-outlined text-primary mr-2">check</span>Basic Analytics</li>
+                    <li class="flex items-center"><span class="material-symbols-outlined text-primary mr-2">check</span>Community Access</li>
+                </ul>
+            </div>
+
+            <!-- Pro Plan -->
+            <div class="glass-card-elevated p-8 rounded-xl border-2 border-primary relative">
+                <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-primary text-on-primary px-4 py-1 rounded-full text-sm font-semibold">POPULAR</div>
+                <h3 class="text-2xl font-bold mb-2">Professional</h3>
+                <p class="text-on-surface-variant mb-6">For active investors</p>
+                <div class="mb-6">
+                    <span class="text-4xl font-bold text-primary">$9.99</span>
+                    <span class="text-on-surface-variant">/month</span>
+                </div>
+                <button class="w-full btn-primary mb-8">Start Free Trial</button>
+                <ul class="space-y-3 text-sm">
+                    <li class="flex items-center"><span class="material-symbols-outlined text-primary mr-2">check</span>Unlimited Portfolios</li>
+                    <li class="flex items-center"><span class="material-symbols-outlined text-primary mr-2">check</span>Advanced Analytics</li>
+                    <li class="flex items-center"><span class="material-symbols-outlined text-primary mr-2">check</span>AI Insights</li>
+                    <li class="flex items-center"><span class="material-symbols-outlined text-primary mr-2">check</span>Price Alerts</li>
+                </ul>
+            </div>
+
+            <!-- Enterprise Plan -->
+            <div class="glass-card p-8 rounded-xl border-2 border-surface-variant">
+                <h3 class="text-2xl font-bold mb-2">Enterprise</h3>
+                <p class="text-on-surface-variant mb-6">For advisors & teams</p>
+                <div class="mb-6">
+                    <span class="text-2xl font-bold text-on-surface-variant">Custom</span>
+                </div>
+                <button class="w-full btn-outline mb-8">Contact Sales</button>
+                <ul class="space-y-3 text-sm">
+                    <li class="flex items-center"><span class="material-symbols-outlined text-primary mr-2">check</span>Everything in Pro</li>
+                    <li class="flex items-center"><span class="material-symbols-outlined text-primary mr-2">check</span>API Access</li>
+                    <li class="flex items-center"><span class="material-symbols-outlined text-primary mr-2">check</span>Dedicated Support</li>
+                    <li class="flex items-center"><span class="material-symbols-outlined text-primary mr-2">check</span>Custom Integration</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-20 px-4 md:px-8 bg-gradient-to-r from-primary/10 to-tertiary/10">
+    <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-4xl font-bold mb-6">Ready to Transform Your Investing?</h2>
+        <p class="text-lg text-on-surface-variant mb-8">Join thousands of investors who trust Glacier Finance for their portfolio management.</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="/register/" class="btn-primary">Start Free Trial</a>
+            <a href="/contact/" class="btn-outline">Schedule Demo</a>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Hero Chart
+    const ctx = document.getElementById('heroChart').getContext('2d');
+    const chart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+            datasets: [{
+                label: 'Portfolio Value',
+                data: [50000, 52000, 51500, 54000, 56000, 58500],
+                borderColor: '#7dd3fc',
+                backgroundColor: 'rgba(125, 211, 252, 0.1)',
+                tension: 0.4,
+                fill: true
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    display: false
+                },
+                x: {
+                    display: false
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}
+

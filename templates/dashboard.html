@@ -1,0 +1,272 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Finance Analyzer{% endblock %}
+
+{% block content %}
+<div class="pt-8 px-4 md:px-8 pb-20">
+    <div class="max-w-7xl mx-auto">
+        <!-- Header -->
+        <div class="mb-8">
+            <h1 class="text-4xl font-bold mb-2">Dashboard</h1>
+            <p class="text-on-surface-variant">Welcome back, {{ user.get_full_name|default:user.username }}!</p>
+        </div>
+
+        <!-- Stats Cards Row 1 -->
+        <div class="grid md:grid-cols-4 gap-6 mb-8">
+            <!-- Total Portfolio Value -->
+            <div class="glass-card p-6 rounded-xl">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-on-surface-variant font-semibold">Total Value</h3>
+                    <span class="material-symbols-outlined text-primary">trending_up</span>
+                </div>
+                <p class="text-3xl font-bold mb-2">$125,400</p>
+                <p class="text-sm text-primary">+12.5% this month</p>
+            </div>
+
+            <!-- Today's Gain/Loss -->
+            <div class="glass-card p-6 rounded-xl">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-on-surface-variant font-semibold">Today's Gain/Loss</h3>
+                    <span class="material-symbols-outlined text-primary">monetization_on</span>
+                </div>
+                <p class="text-3xl font-bold mb-2">$2,450</p>
+                <p class="text-sm text-primary">+1.95% today</p>
+            </div>
+
+            <!-- Total Invested -->
+            <div class="glass-card p-6 rounded-xl">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-on-surface-variant font-semibold">Total Invested</h3>
+                    <span class="material-symbols-outlined text-primary">account_balance</span>
+                </div>
+                <p class="text-3xl font-bold mb-2">$98,300</p>
+                <p class="text-sm text-on-surface-variant">Across 24 assets</p>
+            </div>
+
+            <!-- Return %age -->
+            <div class="glass-card p-6 rounded-xl">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-on-surface-variant font-semibold">Total Return</h3>
+                    <span class="material-symbols-outlined text-primary">percent</span>
+                </div>
+                <p class="text-3xl font-bold mb-2">+27.5%</p>
+                <p class="text-sm text-on-surface-variant">Since inception</p>
+            </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="grid md:grid-cols-2 gap-8 mb-8">
+            <!-- Portfolio Growth Chart -->
+            <div class="glass-card p-8 rounded-xl">
+                <h2 class="text-xl font-bold mb-6">Portfolio Growth</h2>
+                <canvas id="portfolioChart"></canvas>
+            </div>
+
+            <!-- Asset Allocation Pie -->
+            <div class="glass-card p-8 rounded-xl">
+                <h2 class="text-xl font-bold mb-6">Asset Allocation</h2>
+                <canvas id="allocationChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Holdings Table -->
+        <div class="glass-card p-8 rounded-xl mb-8">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-bold">Top Holdings</h2>
+                <a href="/portfolio/" class="text-primary hover:underline">View all →</a>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm">
+                    <thead class="border-b border-surface-variant">
+                        <tr>
+                            <th class="text-left py-3 font-semibold text-on-surface-variant">Asset</th>
+                            <th class="text-right py-3 font-semibold text-on-surface-variant">Quantity</th>
+                            <th class="text-right py-3 font-semibold text-on-surface-variant">Price</th>
+                            <th class="text-right py-3 font-semibold text-on-surface-variant">Value</th>
+                            <th class="text-right py-3 font-semibold text-on-surface-variant">Change</th>
+                            <th class="text-right py-3 font-semibold text-on-surface-variant">Allocation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b border-surface-variant/30 hover:bg-surface-container/30">
+                            <td class="py-4">
+                                <div>
+                                    <p class="font-semibold">Apple Inc.</p>
+                                    <p class="text-on-surface-variant">AAPL</p>
+                                </div>
+                            </td>
+                            <td class="text-right py-4">150</td>
+                            <td class="text-right py-4">$195.30</td>
+                            <td class="text-right py-4 font-semibold">$29,295</td>
+                            <td class="text-right py-4 text-primary">+2.5%</td>
+                            <td class="text-right py-4">23.4%</td>
+                        </tr>
+                        <tr class="border-b border-surface-variant/30 hover:bg-surface-container/30">
+                            <td class="py-4">
+                                <div>
+                                    <p class="font-semibold">Microsoft Corp.</p>
+                                    <p class="text-on-surface-variant">MSFT</p>
+                                </div>
+                            </td>
+                            <td class="text-right py-4">100</td>
+                            <td class="text-right py-4">$220.50</td>
+                            <td class="text-right py-4 font-semibold">$22,050</td>
+                            <td class="text-right py-4 text-primary">+1.8%</td>
+                            <td class="text-right py-4">17.6%</td>
+                        </tr>
+                        <tr class="border-b border-surface-variant/30 hover:bg-surface-container/30">
+                            <td class="py-4">
+                                <div>
+                                    <p class="font-semibold">Bitcoin</p>
+                                    <p class="text-on-surface-variant">BTC</p>
+                                </div>
+                            </td>
+                            <td class="text-right py-4">0.5</td>
+                            <td class="text-right py-4">$35,200</td>
+                            <td class="text-right py-4 font-semibold">$17,600</td>
+                            <td class="text-right py-4 text-error">-3.2%</td>
+                            <td class="text-right py-4">14.0%</td>
+                        </tr>
+                        <tr class="hover:bg-surface-container/30">
+                            <td class="py-4">
+                                <div>
+                                    <p class="font-semibold">S&P 500 ETF</p>
+                                    <p class="text-on-surface-variant">VOO</p>
+                                </div>
+                            </td>
+                            <td class="text-right py-4">80</td>
+                            <td class="text-right py-4">$417.32</td>
+                            <td class="text-right py-4 font-semibold">$33,386</td>
+                            <td class="text-right py-4 text-primary">+0.9%</td>
+                            <td class="text-right py-4">26.6%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Recent Activity & Alerts -->
+        <div class="grid md:grid-cols-2 gap-8">
+            <!-- Recent Transactions -->
+            <div class="glass-card p-8 rounded-xl">
+                <h2 class="text-xl font-bold mb-6">Recent Transactions</h2>
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between pb-4 border-b border-surface-variant/30">
+                        <div>
+                            <p class="font-semibold">Bought AAPL</p>
+                            <p class="text-sm text-on-surface-variant">2 hours ago</p>
+                        </div>
+                        <p class="font-semibold text-primary">+100 shares</p>
+                    </div>
+                    <div class="flex items-center justify-between pb-4 border-b border-surface-variant/30">
+                        <div>
+                            <p class="font-semibold">Sold BTC</p>
+                            <p class="text-sm text-on-surface-variant">1 day ago</p>
+                        </div>
+                        <p class="font-semibold text-error">-0.1 BTC</p>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="font-semibold">Bought MSFT</p>
+                            <p class="text-sm text-on-surface-variant">3 days ago</p>
+                        </div>
+                        <p class="font-semibold text-primary">+50 shares</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Market Alerts -->
+            <div class="glass-card p-8 rounded-xl">
+                <h2 class="text-xl font-bold mb-6">Market Alerts</h2>
+                <div class="space-y-4">
+                    <div class="bg-error/10 border border-error/30 p-4 rounded-lg">
+                        <div class="flex items-start">
+                            <span class="material-symbols-outlined text-error mr-3 mt-0.5">warning</span>
+                            <div>
+                                <p class="font-semibold">Bitcoin dropped 3%</p>
+                                <p class="text-sm text-on-surface-variant">Your BTC holdings decreased in value</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-primary/10 border border-primary/30 p-4 rounded-lg">
+                        <div class="flex items-start">
+                            <span class="material-symbols-outlined text-primary mr-3 mt-0.5">info</span>
+                            <div>
+                                <p class="font-semibold">Portfolio up 1.95% today</p>
+                                <p class="text-sm text-on-surface-variant">Your investments are performing well</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Portfolio Growth Chart
+    const portfolioCtx = document.getElementById('portfolioChart').getContext('2d');
+    new Chart(portfolioCtx, {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+            datasets: [{
+                label: 'Portfolio Value',
+                data: [98300, 102150, 100800, 108500, 115200, 125400],
+                borderColor: '#7dd3fc',
+                backgroundColor: 'rgba(125, 211, 252, 0.1)',
+                tension: 0.4,
+                fill: true,
+                pointRadius: 4,
+                pointBackgroundColor: '#7dd3fc'
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                y: {
+                    beginAtZero: false,
+                    grid: { color: 'rgba(125, 211, 252, 0.05)' }
+                },
+                x: {
+                    grid: { display: false }
+                }
+            }
+        }
+    });
+
+    // Asset Allocation Chart
+    const allocationCtx = document.getElementById('allocationChart').getContext('2d');
+    new Chart(allocationCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Apple', 'Microsoft', 'Bitcoin', 'S&P 500 ETF', 'Others'],
+            datasets: [{
+                data: [23.4, 17.6, 14.0, 26.6, 18.4],
+                backgroundColor: [
+                    '#7dd3fc',
+                    '#88b4cc',
+                    '#c8a0f0',
+                    '#fbbf24',
+                    '#60a5fa'
+                ],
+                borderColor: '#0a0e1a',
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}
+

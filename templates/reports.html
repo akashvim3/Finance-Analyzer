@@ -1,0 +1,168 @@
+{% extends 'base.html' %}
+
+{% block title %}Reports - Finance Analyzer{% endblock %}
+
+{% block content %}
+<div class="pt-8 px-4 md:px-8 pb-20">
+    <div class="max-w-7xl mx-auto">
+        <!-- Header -->
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-4xl font-bold mb-2">Reports</h1>
+                <p class="text-on-surface-variant">Generate and download performance reports</p>
+            </div>
+            <button class="btn-primary flex items-center space-x-2">
+                <span class="material-symbols-outlined">add</span>
+                <span>Generate Report</span>
+            </button>
+        </div>
+
+        <!-- Report Templates -->
+        <div class="mb-8">
+            <h2 class="text-2xl font-bold mb-6">Report Templates</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Monthly Report -->
+                <div class="glass-card p-6 rounded-xl hover:glass-card-elevated transition-all cursor-pointer">
+                    <div class="text-4xl mb-4">📊</div>
+                    <h3 class="text-xl font-bold mb-2">Monthly Report</h3>
+                    <p class="text-on-surface-variant mb-4">Summary of portfolio performance, transactions, and market movements</p>
+                    <button class="text-primary hover:text-sky-300 transition-colors">Use Template →</button>
+                </div>
+
+                <!-- Annual Report -->
+                <div class="glass-card p-6 rounded-xl hover:glass-card-elevated transition-all cursor-pointer">
+                    <div class="text-4xl mb-4">📈</div>
+                    <h3 class="text-xl font-bold mb-2">Annual Report</h3>
+                    <p class="text-on-surface-variant mb-4">Comprehensive yearly analysis with tax implications and goals progress</p>
+                    <button class="text-primary hover:text-sky-300 transition-colors">Use Template →</button>
+                </div>
+
+                <!-- Tax Report -->
+                <div class="glass-card p-6 rounded-xl hover:glass-card-elevated transition-all cursor-pointer">
+                    <div class="text-4xl mb-4">🏛️</div>
+                    <h3 class="text-xl font-bold mb-2">Tax Report</h3>
+                    <p class="text-on-surface-variant mb-4">Capital gains, losses, and other tax-relevant information</p>
+                    <button class="text-primary hover:text-sky-300 transition-colors">Use Template →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Reports -->
+        <div class="mb-8">
+            <h2 class="text-2xl font-bold mb-6">Recent Reports</h2>
+            <div class="glass-card rounded-xl overflow-hidden">
+                <table class="w-full">
+                    <thead class="border-b border-surface-variant bg-surface-container">
+                        <tr>
+                            <th class="text-left px-6 py-4 font-semibold text-on-surface-variant">Report Name</th>
+                            <th class="text-left px-6 py-4 font-semibold text-on-surface-variant">Type</th>
+                            <th class="text-left px-6 py-4 font-semibold text-on-surface-variant">Period</th>
+                            <th class="text-left px-6 py-4 font-semibold text-on-surface-variant">Generated</th>
+                            <th class="text-center px-6 py-4 font-semibold text-on-surface-variant">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b border-surface-variant/30 hover:bg-surface-container/30 transition-colors">
+                            <td class="px-6 py-4">March 2026 Performance</td>
+                            <td class="px-6 py-4">
+                                <span class="px-3 py-1 bg-primary/10 text-primary rounded text-xs font-semibold">Monthly</span>
+                            </td>
+                            <td class="px-6 py-4">Mar 1 - Mar 31</td>
+                            <td class="px-6 py-4 text-on-surface-variant">Apr 1, 2026</td>
+                            <td class="px-6 py-4 text-center">
+                                <div class="flex justify-center space-x-2">
+                                    <button class="text-primary hover:text-sky-300 transition-colors" title="Download">
+                                        <span class="material-symbols-outlined">download</span>
+                                    </button>
+                                    <button class="text-on-surface-variant hover:text-primary transition-colors" title="View">
+                                        <span class="material-symbols-outlined">visibility</span>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="border-b border-surface-variant/30 hover:bg-surface-container/30 transition-colors">
+                            <td class="px-6 py-4">February 2026 Performance</td>
+                            <td class="px-6 py-4">
+                                <span class="px-3 py-1 bg-primary/10 text-primary rounded text-xs font-semibold">Monthly</span>
+                            </td>
+                            <td class="px-6 py-4">Feb 1 - Feb 28</td>
+                            <td class="px-6 py-4 text-on-surface-variant">Mar 1, 2026</td>
+                            <td class="px-6 py-4 text-center">
+                                <div class="flex justify-center space-x-2">
+                                    <button class="text-primary hover:text-sky-300 transition-colors" title="Download">
+                                        <span class="material-symbols-outlined">download</span>
+                                    </button>
+                                    <button class="text-on-surface-variant hover:text-primary transition-colors" title="View">
+                                        <span class="material-symbols-outlined">visibility</span>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="border-b border-surface-variant/30 hover:bg-surface-container/30 transition-colors">
+                            <td class="px-6 py-4">2025 Annual Report</td>
+                            <td class="px-6 py-4">
+                                <span class="px-3 py-1 bg-primary/10 text-primary rounded text-xs font-semibold">Annual</span>
+                            </td>
+                            <td class="px-6 py-4">Jan 1 - Dec 31, 2025</td>
+                            <td class="px-6 py-4 text-on-surface-variant">Jan 5, 2026</td>
+                            <td class="px-6 py-4 text-center">
+                                <div class="flex justify-center space-x-2">
+                                    <button class="text-primary hover:text-sky-300 transition-colors" title="Download">
+                                        <span class="material-symbols-outlined">download</span>
+                                    </button>
+                                    <button class="text-on-surface-variant hover:text-primary transition-colors" title="View">
+                                        <span class="material-symbols-outlined">visibility</span>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-surface-container/30 transition-colors">
+                            <td class="px-6 py-4">2025 Tax Report</td>
+                            <td class="px-6 py-4">
+                                <span class="px-3 py-1 bg-primary/10 text-primary rounded text-xs font-semibold">Tax</span>
+                            </td>
+                            <td class="px-6 py-4">Jan 1 - Dec 31, 2025</td>
+                            <td class="px-6 py-4 text-on-surface-variant">Jan 10, 2026</td>
+                            <td class="px-6 py-4 text-center">
+                                <div class="flex justify-center space-x-2">
+                                    <button class="text-primary hover:text-sky-300 transition-colors" title="Download">
+                                        <span class="material-symbols-outlined">download</span>
+                                    </button>
+                                    <button class="text-on-surface-variant hover:text-primary transition-colors" title="View">
+                                        <span class="material-symbols-outlined">visibility</span>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Export Options -->
+        <div class="glass-card p-8 rounded-xl">
+            <h2 class="text-2xl font-bold mb-6">Export Data</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <button class="glass-card p-6 rounded-xl hover:glass-card-elevated transition-all flex flex-col items-center justify-center text-center">
+                    <span class="material-symbols-outlined text-4xl text-primary mb-4">description</span>
+                    <h3 class="font-bold mb-2">Export as PDF</h3>
+                    <p class="text-sm text-on-surface-variant">Get formatted reports for printing</p>
+                </button>
+
+                <button class="glass-card p-6 rounded-xl hover:glass-card-elevated transition-all flex flex-col items-center justify-center text-center">
+                    <span class="material-symbols-outlined text-4xl text-primary mb-4">table_chart</span>
+                    <h3 class="font-bold mb-2">Export as CSV</h3>
+                    <p class="text-sm text-on-surface-variant">Import into spreadsheets and tools</p>
+                </button>
+
+                <button class="glass-card p-6 rounded-xl hover:glass-card-elevated transition-all flex flex-col items-center justify-center text-center">
+                    <span class="material-symbols-outlined text-4xl text-primary mb-4">folder_zip</span>
+                    <h3 class="font-bold mb-2">Export as ZIP</h3>
+                    <p class="text-sm text-on-surface-variant">Download all reports at once</p>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

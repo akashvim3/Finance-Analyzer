@@ -1,0 +1,225 @@
+ {% extends 'base.html' %}
+
+{% block title %}Portfolio - Finance Analyzer{% endblock %}
+
+{% block content %}
+<div class="pt-8 px-4 md:px-8 pb-20">
+    <div class="max-w-7xl mx-auto">
+        <!-- Header with Add Button -->
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-4xl font-bold mb-2">Portfolio</h1>
+                <p class="text-on-surface-variant">Manage your investments</p>
+            </div>
+            <button class="btn-primary flex items-center space-x-2">
+                <span class="material-symbols-outlined">add</span>
+                <span>Add Asset</span>
+            </button>
+        </div>
+
+        <!-- Portfolio Stats -->
+        <div class="grid md:grid-cols-3 gap-6 mb-8">
+            <div class="glass-card p-6 rounded-xl">
+                <h3 class="text-on-surface-variant font-semibold mb-2">Total Assets</h3>
+                <p class="text-3xl font-bold">24</p>
+            </div>
+            <div class="glass-card p-6 rounded-xl">
+                <h3 class="text-on-surface-variant font-semibold mb-2">Total Value</h3>
+                <p class="text-3xl font-bold">$125,400</p>
+            </div>
+            <div class="glass-card p-6 rounded-xl">
+                <h3 class="text-on-surface-variant font-semibold mb-2">Total Cost</h3>
+                <p class="text-3xl font-bold">$98,300</p>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="glass-card rounded-t-xl mb-0">
+            <div class="flex border-b border-surface-variant px-8">
+                <button class="py-4 px-4 font-semibold text-primary border-b-2 border-primary">All Assets</button>
+                <button class="py-4 px-4 font-semibold text-on-surface-variant hover:text-primary">Stocks</button>
+                <button class="py-4 px-4 font-semibold text-on-surface-variant hover:text-primary">Crypto</button>
+                <button class="py-4 px-4 font-semibold text-on-surface-variant hover:text-primary">Mutual Funds</button>
+            </div>
+        </div>
+
+        <!-- Assets Table -->
+        <div class="glass-card p-8 rounded-b-xl mb-8">
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm">
+                    <thead class="border-b border-surface-variant">
+                        <tr>
+                            <th class="text-left py-3 font-semibold text-on-surface-variant">Asset</th>
+                            <th class="text-right py-3 font-semibold text-on-surface-variant">Quantity</th>
+                            <th class="text-right py-3 font-semibold text-on-surface-variant">Avg Cost</th>
+                            <th class="text-right py-3 font-semibold text-on-surface-variant">Current Price</th>
+                            <th class="text-right py-3 font-semibold text-on-surface-variant">Current Value</th>
+                            <th class="text-right py-3 font-semibold text-on-surface-variant">Gain/Loss</th>
+                            <th class="text-right py-3 font-semibold text-on-surface-variant">Return %</th>
+                            <th class="text-center py-3 font-semibold text-on-surface-variant">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b border-surface-variant/30 hover:bg-surface-container/30 transition-colors">
+                            <td class="py-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 bg-primary/20 rounded-full flex items-center justify-center text-primary text-sm font-bold">A</div>
+                                    <div>
+                                        <p class="font-semibold">Apple Inc.</p>
+                                        <p class="text-on-surface-variant text-xs">AAPL • Stocks</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-right py-4">150</td>
+                            <td class="text-right py-4">$175.50</td>
+                            <td class="text-right py-4">$195.30</td>
+                            <td class="text-right py-4 font-semibold">$29,295</td>
+                            <td class="text-right py-4 text-primary font-semibold">+$2,970</td>
+                            <td class="text-right py-4 text-primary font-semibold">+11.3%</td>
+                            <td class="text-center py-4">
+                                <div class="flex justify-center space-x-2">
+                                    <button class="text-primary hover:text-sky-300 transition-colors">
+                                        <span class="material-symbols-outlined text-lg">edit</span>
+                                    </button>
+                                    <button class="text-error hover:text-red-400 transition-colors">
+                                        <span class="material-symbols-outlined text-lg">delete</span>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="border-b border-surface-variant/30 hover:bg-surface-container/30 transition-colors">
+                            <td class="py-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 bg-primary/20 rounded-full flex items-center justify-center text-primary text-sm font-bold">M</div>
+                                    <div>
+                                        <p class="font-semibold">Microsoft Corp.</p>
+                                        <p class="text-on-surface-variant text-xs">MSFT • Stocks</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-right py-4">100</td>
+                            <td class="text-right py-4">$210.25</td>
+                            <td class="text-right py-4">$220.50</td>
+                            <td class="text-right py-4 font-semibold">$22,050</td>
+                            <td class="text-right py-4 text-primary font-semibold">+$1,025</td>
+                            <td class="text-right py-4 text-primary font-semibold">+4.9%</td>
+                            <td class="text-center py-4">
+                                <div class="flex justify-center space-x-2">
+                                    <button class="text-primary hover:text-sky-300 transition-colors">
+                                        <span class="material-symbols-outlined text-lg">edit</span>
+                                    </button>
+                                    <button class="text-error hover:text-red-400 transition-colors">
+                                        <span class="material-symbols-outlined text-lg">delete</span>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="border-b border-surface-variant/30 hover:bg-surface-container/30 transition-colors">
+                            <td class="py-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 bg-primary/20 rounded-full flex items-center justify-center text-primary text-sm font-bold">₿</div>
+                                    <div>
+                                        <p class="font-semibold">Bitcoin</p>
+                                        <p class="text-on-surface-variant text-xs">BTC • Crypto</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-right py-4">0.5</td>
+                            <td class="text-right py-4">$32,500</td>
+                            <td class="text-right py-4">$35,200</td>
+                            <td class="text-right py-4 font-semibold">$17,600</td>
+                            <td class="text-right py-4 text-error font-semibold">-$1,650</td>
+                            <td class="text-right py-4 text-error font-semibold">-8.5%</td>
+                            <td class="text-center py-4">
+                                <div class="flex justify-center space-x-2">
+                                    <button class="text-primary hover:text-sky-300 transition-colors">
+                                        <span class="material-symbols-outlined text-lg">edit</span>
+                                    </button>
+                                    <button class="text-error hover:text-red-400 transition-colors">
+                                        <span class="material-symbols-outlined text-lg">delete</span>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-surface-container/30 transition-colors">
+                            <td class="py-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-8 h-8 bg-primary/20 rounded-full flex items-center justify-center text-primary text-sm font-bold">V</div>
+                                    <div>
+                                        <p class="font-semibold">Vanguard S&P 500 ETF</p>
+                                        <p class="text-on-surface-variant text-xs">VOO • Mutual Fund</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="text-right py-4">80</td>
+                            <td class="text-right py-4">$395.50</td>
+                            <td class="text-right py-4">$417.32</td>
+                            <td class="text-right py-4 font-semibold">$33,386</td>
+                            <td class="text-right py-4 text-primary font-semibold">+$1,746</td>
+                            <td class="text-right py-4 text-primary font-semibold">+5.5%</td>
+                            <td class="text-center py-4">
+                                <div class="flex justify-center space-x-2">
+                                    <button class="text-primary hover:text-sky-300 transition-colors">
+                                        <span class="material-symbols-outlined text-lg">edit</span>
+                                    </button>
+                                    <button class="text-error hover:text-red-400 transition-colors">
+                                        <span class="material-symbols-outlined text-lg">delete</span>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="mt-6 flex justify-center space-x-2">
+                <button class="px-4 py-2 border border-surface-variant rounded hover:bg-surface-container">Previous</button>
+                <button class="px-4 py-2 bg-primary text-on-primary rounded">1</button>
+                <button class="px-4 py-2 border border-surface-variant rounded hover:bg-surface-container">2</button>
+                <button class="px-4 py-2 border border-surface-variant rounded hover:bg-surface-container">Next</button>
+            </div>
+        </div>
+
+        <!-- Add Asset Modal (hidden by default) -->
+        <div id="addAssetModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
+            <div class="glass-card-elevated p-8 rounded-xl max-w-md w-full mx-4">
+                <h2 class="text-2xl font-bold mb-6">Add New Asset</h2>
+                <form class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Asset Type</label>
+                        <select class="w-full bg-surface-container border border-surface-variant rounded px-3 py-2 text-on-surface">
+                            <option>Stock</option>
+                            <option>Crypto</option>
+                            <option>Mutual Fund</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Symbol</label>
+                        <input type="text" placeholder="e.g., AAPL" class="w-full bg-surface-container border border-surface-variant rounded px-3 py-2 text-on-surface">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Quantity</label>
+                        <input type="number" placeholder="e.g., 100" class="w-full bg-surface-container border border-surface-variant rounded px-3 py-2 text-on-surface">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Purchase Price</label>
+                        <input type="number" placeholder="e.g., 150.50" class="w-full bg-surface-container border border-surface-variant rounded px-3 py-2 text-on-surface" step="0.01">
+                    </div>
+                    <div class="flex gap-4">
+                        <button type="button" onclick="closeModal('addAssetModal')" class="flex-1 btn-outline">Cancel</button>
+                        <button type="submit" class="flex-1 btn-primary">Add Asset</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function closeModal(modalId) {
+        document.getElementById(modalId).classList.add('hidden');
+    }
+</script>
+{% endblock %}
+

@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+
+{% block title %}AI Chat - Finance Analyzer{% endblock %}
+
+{% block content %}
+<div class="pt-8 px-4 md:px-8 pb-20">
+    <div class="max-w-5xl mx-auto">
+        <!-- Header -->
+        <div class="mb-8">
+            <h1 class="text-4xl font-bold mb-2">Investment Assistant</h1>
+            <p class="text-on-surface-variant">Ask questions about your portfolio and get AI-powered insights</p>
+        </div>
+
+        <!-- Chat Container -->
+        <div class="glass-card-elevated rounded-2xl overflow-hidden flex flex-col h-96 md:h-screen md:max-h-[600px]">
+            <!-- Chat Messages -->
+            <div class="flex-1 overflow-y-auto p-6 space-y-4">
+                <!-- Welcome Message -->
+                <div class="flex justify-start">
+                    <div class="max-w-md glass-card p-4 rounded-xl rounded-tl-sm">
+                        <p class="text-on-surface">Hi there! I am your investment assistant. I can help you analyze your portfolio, answer questions about your investments, and provide personalized recommendations. How can I assist you today?</p>
+                    </div>
+                </div>
+
+                <!-- User Message -->
+                <div class="flex justify-end">
+                    <div class="max-w-md bg-primary text-on-primary p-4 rounded-xl rounded-tr-sm">
+                        <p>What is my portfolio's CAGR?</p>
+                    </div>
+                </div>
+
+                <!-- AI Response -->
+                <div class="flex justify-start">
+                    <div class="max-w-md glass-card p-4 rounded-xl rounded-tl-sm">
+                        <p class="text-on-surface">Based on your portfolio data, your Compound Annual Growth Rate (CAGR) is <strong>22.5%</strong>, which is exceptional performance! This reflects strong growth over your investment period. Your portfolio has outperformed the S&P 500 index by 8.2%.</p>
+                    </div>
+                </div>
+
+                <!-- User Message -->
+                <div class="flex justify-end">
+                    <div class="max-w-md bg-primary text-on-primary p-4 rounded-xl rounded-tr-sm">
+                        <p>Should I increase my cryptocurrency allocation?</p>
+                    </div>
+                </div>
+
+                <!-- AI Response -->
+                <div class="flex justify-start">
+                    <div class="max-w-md glass-card p-4 rounded-xl rounded-tl-sm">
+                        <p class="text-on-surface">Your current crypto allocation is 14%. Increasing it depends on your risk tolerance. Crypto is volatile but offers high growth potential. I suggest:</p>
+                        <ul class="list-disc list-inside mt-2 text-sm space-y-1">
+                            <li>If risk-averse: Keep current allocation</li>
+                            <li>If moderate: Consider 18-20%</li>
+                            <li>If aggressive: Could go up to 25%</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Typing Indicator -->
+                <div class="flex justify-start">
+                    <div class="glass-card p-4 rounded-xl rounded-tl-sm">
+                        <div class="flex space-x-2">
+                            <div class="w-2 h-2 bg-primary rounded-full animate-bounce"></div>
+                            <div class="w-2 h-2 bg-primary rounded-full animate-bounce" style="animation-delay: 0.2s;"></div>
+                            <div class="w-2 h-2 bg-primary rounded-full animate-bounce" style="animation-delay: 0.4s;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Suggested Queries -->
+            <div class="px-6 py-4 border-t border-surface-variant">
+                <p class="text-sm text-on-surface-variant mb-3">Quick queries:</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                    <button class="text-left text-sm p-2 border border-surface-variant rounded hover:bg-surface-container transition-colors text-on-surface-variant hover:text-primary">
+                        <span class="material-symbols-outlined text-lg">question_mark</span> What are my top 3 holdings?
+                    </button>
+                    <button class="text-left text-sm p-2 border border-surface-variant rounded hover:bg-surface-container transition-colors text-on-surface-variant hover:text-primary">
+                        <span class="material-symbols-outlined text-lg">question_mark</span> How diversified is my portfolio?
+                    </button>
+                    <button class="text-left text-sm p-2 border border-surface-variant rounded hover:bg-surface-container transition-colors text-on-surface-variant hover:text-primary">
+                        <span class="material-symbols-outlined text-lg">question_mark</span> What is my risk score?
+                    </button>
+                    <button class="text-left text-sm p-2 border border-surface-variant rounded hover:bg-surface-container transition-colors text-on-surface-variant hover:text-primary">
+                        <span class="material-symbols-outlined text-lg">question_mark</span> Suggest rebalancing strategy
+                    </button>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="p-6 border-t border-surface-variant flex gap-3">
+                <input
+                    type="text"
+                    placeholder="Ask me anything about your portfolio..."
+                    class="flex-1 px-4 py-3 bg-surface-container border border-surface-variant rounded-lg text-on-surface placeholder-on-surface-variant focus:border-primary focus:outline-none transition-colors"
+                >
+                <button class="btn-primary px-6 py-3 flex items-center space-x-2">
+                    <span class="material-symbols-outlined">send</span>
+                    <span>Send</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Chat Features -->
+        <div class="grid md:grid-cols-3 gap-6 mt-8">
+            <div class="glass-card p-6 rounded-xl">
+                <span class="material-symbols-outlined text-4xl text-primary mb-4">smart_toy</span>
+                <h3 class="text-lg font-bold mb-2">AI Analysis</h3>
+                <p class="text-on-surface-variant text-sm">Get instant analysis of your portfolio performance</p>
+            </div>
+            <div class="glass-card p-6 rounded-xl">
+                <span class="material-symbols-outlined text-4xl text-primary mb-4">lightbulb</span>
+                <h3 class="text-lg font-bold mb-2">Smart Recommendations</h3>
+                <p class="text-on-surface-variant text-sm">Receive personalized investment suggestions</p>
+            </div>
+            <div class="glass-card p-6 rounded-xl">
+                <span class="material-symbols-outlined text-4xl text-primary mb-4">trending_up</span>
+                <h3 class="text-lg font-bold mb-2">Market Insights</h3>
+                <p class="text-on-surface-variant text-sm">Stay updated with market trends and opportunities</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

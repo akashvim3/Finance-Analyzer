@@ -1,0 +1,257 @@
+{% extends 'base.html' %}
+
+{% block title %}Analytics - Finance Analyzer{% endblock %}
+
+{% block content %}
+<div class="pt-8 px-4 md:px-8 pb-20">
+    <div class="max-w-7xl mx-auto">
+        <!-- Header -->
+        <div class="mb-8">
+            <h1 class="text-4xl font-bold mb-2">Portfolio Analytics</h1>
+            <p class="text-on-surface-variant">Deep dive into your investment performance</p>
+        </div>
+
+        <!-- Time Period Selector -->
+        <div class="glass-card p-4 rounded-xl mb-8 flex gap-2 flex-wrap">
+            <button class="px-4 py-2 bg-primary text-on-primary rounded-lg font-semibold">1M</button>
+            <button class="px-4 py-2 border border-surface-variant rounded-lg hover:bg-surface-container">3M</button>
+            <button class="px-4 py-2 border border-surface-variant rounded-lg hover:bg-surface-container">6M</button>
+            <button class="px-4 py-2 border border-surface-variant rounded-lg hover:bg-surface-container">1Y</button>
+            <button class="px-4 py-2 border border-surface-variant rounded-lg hover:bg-surface-container">All</button>
+        </div>
+
+        <!-- Key Metrics -->
+        <div class="grid md:grid-cols-4 gap-6 mb-8">
+            <div class="glass-card p-6 rounded-xl">
+                <h3 class="text-on-surface-variant font-semibold mb-2">CAGR</h3>
+                <p class="text-3xl font-bold mb-2">22.5%</p>
+                <p class="text-sm text-primary">Compound Annual Growth Rate</p>
+            </div>
+
+            <div class="glass-card p-6 rounded-xl">
+                <h3 class="text-on-surface-variant font-semibold mb-2">Volatility</h3>
+                <p class="text-3xl font-bold mb-2">14.2%</p>
+                <p class="text-sm text-primary">Annual Standard Deviation</p>
+            </div>
+
+            <div class="glass-card p-6 rounded-xl">
+                <h3 class="text-on-surface-variant font-semibold mb-2">Sharpe Ratio</h3>
+                <p class="text-3xl font-bold mb-2">1.58</p>
+                <p class="text-sm text-primary">Risk-Adjusted Returns</p>
+            </div>
+
+            <div class="glass-card p-6 rounded-xl">
+                <h3 class="text-on-surface-variant font-semibold mb-2">Max Drawdown</h3>
+                <p class="text-3xl font-bold mb-2 text-error">-18.5%</p>
+                <p class="text-sm text-primary">Peak to Trough</p>
+            </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="grid md:grid-cols-2 gap-8 mb-8">
+            <!-- Performance Chart -->
+            <div class="glass-card p-8 rounded-xl">
+                <h2 class="text-xl font-bold mb-6">Performance Over Time</h2>
+                <canvas id="performanceChart"></canvas>
+            </div>
+
+            <!-- Sector Breakdown -->
+            <div class="glass-card p-8 rounded-xl">
+                <h2 class="text-xl font-bold mb-6">Sector Breakdown</h2>
+                <canvas id="sectorChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Risk Analysis -->
+        <div class="glass-card p-8 rounded-xl mb-8">
+            <h2 class="text-xl font-bold mb-6">Risk Analysis</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div>
+                    <h3 class="font-semibold mb-4">Beta</h3>
+                    <canvas id="betaChart"></canvas>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-4">Correlation Matrix</h3>
+                    <table class="w-full text-sm">
+                        <tr>
+                            <td class="p-2">AAPL</td>
+                            <td class="p-2 text-right">1.00</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2">MSFT</td>
+                            <td class="p-2 text-right">0.78</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2">BTC</td>
+                            <td class="p-2 text-right">0.32</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2">VOO</td>
+                            <td class="p-2 text-right">0.85</td>
+                        </tr>
+                    </table>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-4">Asset Concentration</h3>
+                    <div class="space-y-2">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>AAPL</span>
+                                <span>23.4%</span>
+                            </div>
+                            <div class="w-full bg-surface-container-high rounded h-2">
+                                <div class="bg-primary rounded h-2" style="width: 23.4%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>MSFT</span>
+                                <span>17.6%</span>
+                            </div>
+                            <div class="w-full bg-surface-container-high rounded h-2">
+                                <div class="bg-primary rounded h-2" style="width: 17.6%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>BTC</span>
+                                <span>14.0%</span>
+                            </div>
+                            <div class="w-full bg-surface-container-high rounded h-2">
+                                <div class="bg-primary rounded h-2" style="width: 14.0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Performance Attribution -->
+        <div class="glass-card p-8 rounded-xl">
+            <h2 class="text-xl font-bold mb-6">Performance Attribution</h2>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm">
+                    <thead class="border-b border-surface-variant">
+                        <tr>
+                            <th class="text-left py-3 font-semibold">Asset</th>
+                            <th class="text-right py-3 font-semibold">Weight</th>
+                            <th class="text-right py-3 font-semibold">Return</th>
+                            <th class="text-right py-3 font-semibold">Contribution</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b border-surface-variant/30">
+                            <td class="py-4">Apple (AAPL)</td>
+                            <td class="text-right py-4">23.4%</td>
+                            <td class="text-right py-4 text-primary">+11.3%</td>
+                            <td class="text-right py-4 text-primary font-semibold">+2.65%</td>
+                        </tr>
+                        <tr class="border-b border-surface-variant/30">
+                            <td class="py-4">Microsoft (MSFT)</td>
+                            <td class="text-right py-4">17.6%</td>
+                            <td class="text-right py-4 text-primary">+4.9%</td>
+                            <td class="text-right py-4 text-primary font-semibold">+0.86%</td>
+                        </tr>
+                        <tr class="border-b border-surface-variant/30">
+                            <td class="py-4">Bitcoin (BTC)</td>
+                            <td class="text-right py-4">14.0%</td>
+                            <td class="text-right py-4 text-error">-8.5%</td>
+                            <td class="text-right py-4 text-error font-semibold">-1.19%</td>
+                        </tr>
+                        <tr>
+                            <td class="py-4">S&P 500 ETF (VOO)</td>
+                            <td class="text-right py-4">26.6%</td>
+                            <td class="text-right py-4 text-primary">+5.5%</td>
+                            <td class="text-right py-4 text-primary font-semibold">+1.46%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Performance Chart
+    const perfCtx = document.getElementById('performanceChart').getContext('2d');
+    new Chart(perfCtx, {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+            datasets: [
+                {
+                    label: 'Portfolio Return',
+                    data: [0, 3.8, -2.5, 7.2, 6.2, 9.5],
+                    borderColor: '#7dd3fc',
+                    backgroundColor: 'rgba(125, 211, 252, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                },
+                {
+                    label: 'S&P 500',
+                    data: [0, 2.1, -1.8, 4.5, 3.9, 5.2],
+                    borderColor: '#88b4cc',
+                    borderDash: [5, 5],
+                    tension: 0.4
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    grid: { color: 'rgba(125, 211, 252, 0.05)' }
+                },
+                x: {
+                    grid: { display: false }
+                }
+            }
+        }
+    });
+
+    // Sector Chart
+    const sectorCtx = document.getElementById('sectorChart').getContext('2d');
+    new Chart(sectorCtx, {
+        type: 'bar',
+        data: {
+            labels: ['Technology', 'Finance', 'Healthcare', 'Energy', 'Crypto'],
+            datasets: [{
+                label: 'Allocation %',
+                data: [40.8, 20.2, 15.5, 10.3, 13.2],
+                backgroundColor: ['#7dd3fc', '#88b4cc', '#c8a0f0', '#fbbf24', '#60a5fa']
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: { color: 'rgba(125, 211, 252, 0.05)' }
+                },
+                x: {
+                    grid: { display: false }
+                }
+            }
+        }
+    });
+
+    // Beta Chart
+    const betaCtx = document.getElementById('betaChart').getContext('2d');
+    new Chart(betaCtx, {
+        type: 'radar',
+        data: {
+            labels: ['AAPL', 'MSFT', 'BTC', 'VOO', 'Gold'],
+            datasets: [{
+                label: 'Beta',
+                data: [1.2, 0.95, 1.8, 1.0, 0.1],
+                borderColor: '#7dd3fc',
+                backgroundColor: 'rgba(125, 211, 252, 0.1)'
+            }]
+        },
+        options: {
+            responsive: true
+        }
+    });
+</script>
+{% endblock %}
+

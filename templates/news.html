@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+
+{% block title %}News - Finance Analyzer{% endblock %}
+
+{% block content %}
+<div class="pt-8 px-4 md:px-8 pb-20">
+    <div class="max-w-7xl mx-auto">
+        <!-- Header -->
+        <div class="mb-8">
+            <h1 class="text-4xl font-bold mb-2">Market News</h1>
+            <p class="text-on-surface-variant">Curated news tailored to your portfolio</p>
+        </div>
+
+        <!-- Filters -->
+        <div class="glass-card p-4 rounded-xl mb-8 flex gap-4 flex-wrap">
+            <select class="px-4 py-2 bg-surface-container border border-surface-variant rounded text-on-surface">
+                <option>All Categories</option>
+                <option>Technology</option>
+                <option>Finance</option>
+                <option>Healthcare</option>
+                <option>Energy</option>
+            </select>
+
+            <select class="px-4 py-2 bg-surface-container border border-surface-variant rounded text-on-surface">
+                <option>Latest</option>
+                <option>Trending</option>
+                <option>Most Read</option>
+            </select>
+
+            <input type="text" placeholder="Search news..." class="flex-1 min-w-64 px-4 py-2 bg-surface-container border border-surface-variant rounded text-on-surface">
+        </div>
+
+        <!-- Featured Article -->
+        <div class="glass-card-elevated p-8 rounded-xl mb-8 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl -mr-32 -mt-32"></div>
+            <div class="relative z-10">
+                <span class="inline-block px-3 py-1 bg-primary/20 text-primary rounded-full text-sm font-semibold mb-4">Featured</span>
+                <h2 class="text-3xl font-bold mb-4">Tech Giants Rally as Fed Signals Rate Pause</h2>
+                <p class="text-on-surface-variant mb-6">Major technology stocks surged today after the Federal Reserve indicated a potential halt to interest rate hikes. Apple, Microsoft, and other mega-cap stocks led the rally.</p>
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-on-surface-variant">Reuters • 2 hours ago</p>
+                    </div>
+                    <button class="text-primary hover:text-sky-300 transition-colors">Read more →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- News Grid -->
+        <div class="grid md:grid-cols-2 gap-8 mb-8">
+            <!-- News Article 1 -->
+            <div class="glass-card p-6 rounded-xl hover:glass-card-elevated transition-all cursor-pointer">
+                <div class="flex items-start justify-between mb-4">
+                    <span class="px-3 py-1 bg-primary/10 text-primary rounded text-xs font-semibold">Technology</span>
+                    <span class="text-on-surface-variant text-sm">1 hour ago</span>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Apple Announces New AI Features for iPhone 16</h3>
+                <p class="text-on-surface-variant mb-4">Apple unveiled groundbreaking AI capabilities that will revolutionize how users interact with their devices. The new features focus on privacy and on-device processing.</p>
+                <div class="flex items-center justify-between">
+                    <p class="text-sm text-on-surface-variant">Bloomberg • $AAPL</p>
+                    <span class="material-symbols-outlined text-primary">arrow_forward</span>
+                </div>
+            </div>
+
+            <!-- News Article 2 -->
+            <div class="glass-card p-6 rounded-xl hover:glass-card-elevated transition-all cursor-pointer">
+                <div class="flex items-start justify-between mb-4">
+                    <span class="px-3 py-1 bg-primary/10 text-primary rounded text-xs font-semibold">Finance</span>
+                    <span class="text-on-surface-variant text-sm">3 hours ago</span>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Bitcoin Breaks $42,000 as Institutional Adoption Grows</h3>
+                <p class="text-on-surface-variant mb-4">Bitcoin reached a new high as major institutions continue to add cryptocurrency to their portfolios. ETF inflows hit record levels this week.</p>
+                <div class="flex items-center justify-between">
+                    <p class="text-sm text-on-surface-variant">CoinTelegraph • $BTC</p>
+                    <span class="material-symbols-outlined text-primary">arrow_forward</span>
+                </div>
+            </div>
+
+            <!-- News Article 3 -->
+            <div class="glass-card p-6 rounded-xl hover:glass-card-elevated transition-all cursor-pointer">
+                <div class="flex items-start justify-between mb-4">
+                    <span class="px-3 py-1 bg-primary/10 text-primary rounded text-xs font-semibold">Healthcare</span>
+                    <span class="text-on-surface-variant text-sm">5 hours ago</span>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Biotech Stocks Surge on FDA Drug Approval</h3>
+                <p class="text-on-surface-variant mb-4">The FDA approved a breakthrough diabetes treatment, leading to strong gains in biotech stocks. Several funds with biotech exposure reported outperformance.</p>
+                <div class="flex items-center justify-between">
+                    <p class="text-sm text-on-surface-variant">CNBC • Healthcare</p>
+                    <span class="material-symbols-outlined text-primary">arrow_forward</span>
+                </div>
+            </div>
+
+            <!-- News Article 4 -->
+            <div class="glass-card p-6 rounded-xl hover:glass-card-elevated transition-all cursor-pointer">
+                <div class="flex items-start justify-between mb-4">
+                    <span class="px-3 py-1 bg-primary/10 text-primary rounded text-xs font-semibold">Technology</span>
+                    <span class="text-on-surface-variant text-sm">6 hours ago</span>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Microsoft Cloud Services Beat Expectations</h3>
+                <p class="text-on-surface-variant mb-4">Microsoft reported stronger than expected cloud growth driven by enterprise AI adoption. Azure revenue growth accelerated to 32% year-over-year.</p>
+                <div class="flex items-center justify-between">
+                    <p class="text-sm text-on-surface-variant">Yahoo Finance • $MSFT</p>
+                    <span class="material-symbols-outlined text-primary">arrow_forward</span>
+                </div>
+            </div>
+
+            <!-- News Article 5 -->
+            <div class="glass-card p-6 rounded-xl hover:glass-card-elevated transition-all cursor-pointer">
+                <div class="flex items-start justify-between mb-4">
+                    <span class="px-3 py-1 bg-primary/10 text-primary rounded text-xs font-semibold">Economy</span>
+                    <span class="text-on-surface-variant text-sm">8 hours ago</span>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Inflation Index Falls to 3-Year Low</h3>
+                <p class="text-on-surface-variant mb-4">Consumer prices rose slower than expected in March, signaling cooling inflation. Economists see room for Fed rate cuts by mid-year.</p>
+                <div class="flex items-center justify-between">
+                    <p class="text-sm text-on-surface-variant">Federal Reserve • Economy</p>
+                    <span class="material-symbols-outlined text-primary">arrow_forward</span>
+                </div>
+            </div>
+
+            <!-- News Article 6 -->
+            <div class="glass-card p-6 rounded-xl hover:glass-card-elevated transition-all cursor-pointer">
+                <div class="flex items-start justify-between mb-4">
+                    <span class="px-3 py-1 bg-primary/10 text-primary rounded text-xs font-semibold">Energy</span>
+                    <span class="text-on-surface-variant text-sm">10 hours ago</span>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Oil Prices Remain Stable Amid Geopolitical Tensions</h3>
+                <p class="text-on-surface-variant mb-4">Crude oil futures held steady as global supply concerns were offset by demand worries. Energy stocks closed mixed in today's session.</p>
+                <div class="flex items-center justify-between">
+                    <p class="text-sm text-on-surface-variant">Reuters • $XLE</p>
+                    <span class="material-symbols-outlined text-primary">arrow_forward</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Load More -->
+        <div class="text-center">
+            <button class="btn-outline">Load More News</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

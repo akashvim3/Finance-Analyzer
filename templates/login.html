@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block title %}Login - Finance Analyzer{% endblock %}
+
+{% block content %}
+<div class="min-h-screen pt-16 px-4 flex items-center justify-center bg-gradient-to-br from-background via-background to-primary/5">
+    <div class="w-full max-w-md">
+        <!-- Card -->
+        <div class="glass-card-elevated p-8 rounded-2xl">
+            <!-- Logo -->
+            <div class="text-center mb-8">
+                <span class="material-symbols-outlined text-5xl text-primary justify-center">trending_up</span>
+                <h1 class="text-2xl font-bold mt-4 text-primary">Finance Analyzer</h1>
+                <p class="text-on-surface-variant mt-2">Sign in to your account</p>
+            </div>
+
+            <!-- Form -->
+            <form method="post" class="space-y-4">
+                {% csrf_token %}
+
+                <!-- Email Field -->
+                <div>
+                    <label for="email" class="block text-sm font-semibold mb-2">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="you@example.com"
+                        required
+                        class="w-full px-4 py-2 bg-surface-container border border-surface-variant rounded-lg text-on-surface placeholder-on-surface-variant focus:border-primary focus:outline-none transition-colors"
+                    >
+                </div>
+
+                <!-- Password Field -->
+                <div>
+                    <label for="password" class="block text-sm font-semibold mb-2">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="••••••••"
+                        required
+                        class="w-full px-4 py-2 bg-surface-container border border-surface-variant rounded-lg text-on-surface placeholder-on-surface-variant focus:border-primary focus:outline-none transition-colors"
+                    >
+                </div>
+
+                <!-- Remember Me & Forgot Password -->
+                <div class="flex items-center justify-between text-sm">
+                    <label class="flex items-center">
+                        <input type="checkbox" name="remember" class="mr-2 w-4 h-4 accent-primary">
+                        <span class="text-on-surface-variant">Remember me</span>
+                    </label>
+                    <a href="/forgot-password/" class="text-primary hover:text-sky-300 transition-colors">Forgot password?</a>
+                </div>
+
+                <!-- Sign In Button -->
+                <button type="submit" class="w-full btn-primary py-3 font-semibold">Sign In</button>
+
+                <!-- Divider -->
+                <div class="flex items-center space-x-4 my-6">
+                    <div class="flex-1 h-px bg-surface-variant"></div>
+                    <span class="text-on-surface-variant text-sm">Or continue with</span>
+                    <div class="flex-1 h-px bg-surface-variant"></div>
+                </div>
+
+                <!-- Social Login -->
+                <div class="grid grid-cols-2 gap-3">
+                    <button type="button" class="btn-outline py-2 flex items-center justify-center space-x-2">
+                        <span class="text-lg">🔵</span>
+                        <span class="text-sm">Google</span>
+                    </button>
+                    <button type="button" class="btn-outline py-2 flex items-center justify-center space-x-2">
+                        <span class="text-lg">👤</span>
+                        <span class="text-sm">Apple</span>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Sign Up Link -->
+            <p class="text-center text-on-surface-variant mt-6">
+                Don't have an account?
+                <a href="/register/" class="text-primary hover:text-sky-300 transition-colors font-semibold">Sign up</a>
+            </p>
+        </div>
+
+        <!-- Security Badge -->
+        <div class="mt-6 text-center text-on-surface-variant text-sm flex items-center justify-center space-x-2">
+            <span class="material-symbols-outlined text-lg">shield</span>
+            <span>Your data is encrypted and secure</span>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

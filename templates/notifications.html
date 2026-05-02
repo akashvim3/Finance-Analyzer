@@ -1,0 +1,207 @@
+{% extends 'base.html' %}
+
+{% block title %}Notifications - Finance Analyzer{% endblock %}
+
+{% block content %}
+<div class="pt-8 px-4 md:px-8 pb-20">
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <div class="flex justify-between items-center mb-8">
+            <div>
+                <h1 class="text-4xl font-bold mb-2">Notifications</h1>
+                <p class="text-on-surface-variant">Stay updated with important alerts</p>
+            </div>
+            <button class="btn-outline">Mark all as read</button>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="glass-card rounded-t-xl mb-0">
+            <div class="flex border-b border-surface-variant px-8 flex-wrap">
+                <button class="py-4 px-4 font-semibold text-primary border-b-2 border-primary">All</button>
+                <button class="py-4 px-4 font-semibold text-on-surface-variant hover:text-primary">Unread</button>
+                <button class="py-4 px-4 font-semibold text-on-surface-variant hover:text-primary">Price Alerts</button>
+                <button class="py-4 px-4 font-semibold text-on-surface-variant hover:text-primary">AI Insights</button>
+                <button class="py-4 px-4 font-semibold text-on-surface-variant hover:text-primary">System</button>
+            </div>
+        </div>
+
+        <!-- Notifications List -->
+        <div class="glass-card rounded-b-xl p-8">
+            <div class="space-y-4">
+                <!-- Unread Notification -->
+                <div class="bg-primary/10 border border-primary/30 p-6 rounded-xl">
+                    <div class="flex items-start justify-between">
+                        <div class="flex items-start space-x-4 flex-1">
+                            <div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center flex-shrink-0">
+                                <span class="material-symbols-outlined text-primary">trending_up</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center space-x-2 mb-1">
+                                    <h3 class="font-bold">Apple Stock Alert</h3>
+                                    <span class="px-2 py-1 bg-primary/30 text-primary text-xs font-semibold rounded">NEW</span>
+                                </div>
+                                <p class="text-on-surface-variant">Apple (AAPL) just crossed above your $200 target price</p>
+                                <p class="text-sm text-on-surface-variant mt-2">Just now</p>
+                            </div>
+                        </div>
+                        <button class="text-on-surface-variant hover:text-error transition-colors">
+                            <span class="material-symbols-outlined">close</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Price Alert -->
+                <div class="bg-surface-container/50 p-6 rounded-xl hover:bg-surface-container transition-colors">
+                    <div class="flex items-start justify-between">
+                        <div class="flex items-start space-x-4 flex-1">
+                            <div class="w-12 h-12 bg-error/20 rounded-full flex items-center justify-center flex-shrink-0">
+                                <span class="material-symbols-outlined text-error">trending_down</span>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="font-bold mb-1">Bitcoin Price Drop</h3>
+                                <p class="text-on-surface-variant">Bitcoin (BTC) dropped 3.2% today to $34,500</p>
+                                <p class="text-sm text-on-surface-variant mt-2">2 hours ago</p>
+                            </div>
+                        </div>
+                        <button class="text-on-surface-variant hover:text-error transition-colors">
+                            <span class="material-symbols-outlined">close</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- AI Insight -->
+                <div class="bg-surface-container/50 p-6 rounded-xl hover:bg-surface-container transition-colors">
+                    <div class="flex items-start justify-between">
+                        <div class="flex items-start space-x-4 flex-1">
+                            <div class="w-12 h-12 bg-tertiary/20 rounded-full flex items-center justify-center flex-shrink-0">
+                                <span class="material-symbols-outlined text-tertiary">auto_awesome</span>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="font-bold mb-1">AI Recommendation</h3>
+                                <p class="text-on-surface-variant">Based on market analysis, consider increasing your technology exposure</p>
+                                <button class="mt-3 text-primary hover:text-sky-300 transition-colors text-sm font-semibold">View Analysis →</button>
+                                <p class="text-sm text-on-surface-variant mt-2">5 hours ago</p>
+                            </div>
+                        </div>
+                        <button class="text-on-surface-variant hover:text-error transition-colors">
+                            <span class="material-symbols-outlined">close</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Portfolio Update -->
+                <div class="bg-surface-container/50 p-6 rounded-xl hover:bg-surface-container transition-colors">
+                    <div class="flex items-start justify-between">
+                        <div class="flex items-start space-x-4 flex-1">
+                            <div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center flex-shrink-0">
+                                <span class="material-symbols-outlined text-primary">pie_chart</span>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="font-bold mb-1">Portfolio Milestone</h3>
+                                <p class="text-on-surface-variant">Your portfolio value has reached $125,000! Great job!</p>
+                                <p class="text-sm text-on-surface-variant mt-2">1 day ago</p>
+                            </div>
+                        </div>
+                        <button class="text-on-surface-variant hover:text-error transition-colors">
+                            <span class="material-symbols-outlined">close</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- News Alert -->
+                <div class="bg-surface-container/50 p-6 rounded-xl hover:bg-surface-container transition-colors">
+                    <div class="flex items-start justify-between">
+                        <div class="flex items-start space-x-4 flex-1">
+                            <div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center flex-shrink-0">
+                                <span class="material-symbols-outlined text-primary">newspaper</span>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="font-bold mb-1">Microsoft News</h3>
+                                <p class="text-on-surface-variant">Microsoft announced new AI features in their latest earnings call</p>
+                                <p class="text-sm text-on-surface-variant mt-2">2 days ago</p>
+                            </div>
+                        </div>
+                        <button class="text-on-surface-variant hover:text-error transition-colors">
+                            <span class="material-symbols-outlined">close</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Transaction Confirmed -->
+                <div class="bg-surface-container/50 p-6 rounded-xl hover:bg-surface-container transition-colors">
+                    <div class="flex items-start justify-between">
+                        <div class="flex items-start space-x-4 flex-1">
+                            <div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center flex-shrink-0">
+                                <span class="material-symbols-outlined text-primary">check_circle</span>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="font-bold mb-1">Transaction Confirmed</h3>
+                                <p class="text-on-surface-variant">Your purchase of 100 shares of MSFT has been confirmed</p>
+                                <p class="text-sm text-on-surface-variant mt-2">3 days ago</p>
+                            </div>
+                        </div>
+                        <button class="text-on-surface-variant hover:text-error transition-colors">
+                            <span class="material-symbols-outlined">close</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notification Settings -->
+        <div class="mt-8 glass-card p-8 rounded-xl">
+            <h2 class="text-2xl font-bold mb-6">Notification Preferences</h2>
+            <div class="space-y-6">
+                <!-- Price Alerts -->
+                <div class="flex items-center justify-between pb-6 border-b border-surface-variant">
+                    <div>
+                        <h3 class="font-semibold mb-1">Price Alerts</h3>
+                        <p class="text-on-surface-variant text-sm">Get notified when prices hit your targets</p>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" checked class="sr-only peer">
+                        <div class="w-11 h-6 bg-surface-variant peer-focus:outline-none peer-checked:bg-primary rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all"></div>
+                    </label>
+                </div>
+
+                <!-- AI Insights -->
+                <div class="flex items-center justify-between pb-6 border-b border-surface-variant">
+                    <div>
+                        <h3 class="font-semibold mb-1">AI Insights</h3>
+                        <p class="text-on-surface-variant text-sm">Receive personalized investment recommendations</p>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" checked class="sr-only peer">
+                        <div class="w-11 h-6 bg-surface-variant peer-focus:outline-none peer-checked:bg-primary rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all"></div>
+                    </label>
+                </div>
+
+                <!-- News Updates -->
+                <div class="flex items-center justify-between pb-6 border-b border-surface-variant">
+                    <div>
+                        <h3 class="font-semibold mb-1">News Updates</h3>
+                        <p class="text-on-surface-variant text-sm">Get notified about news related to your portfolio</p>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" checked class="sr-only peer">
+                        <div class="w-11 h-6 bg-surface-variant peer-focus:outline-none peer-checked:bg-primary rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all"></div>
+                    </label>
+                </div>
+
+                <!-- Email Notifications -->
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="font-semibold mb-1">Email Notifications</h3>
+                        <p class="text-on-surface-variant text-sm">Receive important notifications via email</p>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" class="sr-only peer">
+                        <div class="w-11 h-6 bg-surface-variant peer-focus:outline-none peer-checked:bg-primary rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
